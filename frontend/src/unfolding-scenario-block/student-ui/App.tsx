@@ -2,6 +2,7 @@ import { type Data } from '../apiTypes';
 import { Intro } from './components/Intro';
 import { Activity } from './components/Activity';
 import { useEffect } from 'react';
+import { paletteClass } from '../palettes';
 
 interface AppProps {
   data: Data;
@@ -9,6 +10,13 @@ interface AppProps {
 }
 
 const MODAL_MAGIC_STRING = 'unfolding-scenario-modal';
+
+/**
+ * Wrapper classes for a stored palette. An unset or no-longer-shipped id gets
+ * the default palette, so the block always has one.
+ */
+const wrapperClass = (colorVariant: string | null | undefined): string =>
+  `xblock-unfolding-scenario-wrapper ${paletteClass(colorVariant)}`;
 
 // This app is an entry point for two separate views:
 // 1. the intro page loaded in the normal content iframe along with other course content,
@@ -41,7 +49,7 @@ const ModalActivityApp = ({ data }: AppProps) => {
   };
 
   return (
-    <div className="xblock-unfolding-scenario-wrapper">
+    <div className={wrapperClass(data.scenarioData.colorVariant)}>
       <Activity data={data.scenarioData} onExit={closeActivity} />
     </div>
   );
@@ -119,7 +127,7 @@ const MainApp = ({ data, usageId }: AppProps) => {
   }, []);
 
   return (
-    <div className="xblock-unfolding-scenario-wrapper">
+    <div className={wrapperClass(data.scenarioData.colorVariant)}>
       <Intro
         name={data.scenarioData.name}
         introduction={data.scenarioData.introduction}

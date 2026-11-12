@@ -1,3 +1,8 @@
+// Palette classes set this block's colour variables. Imported after the base
+// declarations on the wrapper; the palette selectors are also compound, so they
+// win on specificity rather than on order alone.
+@import '../palettes';
+
 .xblock-unfolding-scenario-wrapper {
   //////////// Declarations of all css variables (design tokens) referenced by the css for this block. /////
   // NOTE: the variables are expected to be provided by application tokens ( https://github.com/openedx/paragon/blob/release-23.x/tokens/README.md#application-tokens ),

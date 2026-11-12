@@ -38,7 +38,7 @@ describe('StudioHeader', () => {
     render(<Harness />);
 
     expect(
-      screen.getByRole('heading', { name: 'Editing: My Component' }),
+      screen.getByRole('heading', { name: 'My Component' }),
     ).toBeInTheDocument();
     EDITOR_TABS.forEach(({ label }) => {
       expect(screen.getByRole('tab', { name: label })).toBeInTheDocument();
@@ -49,7 +49,7 @@ describe('StudioHeader', () => {
     render(<Harness tabs={[]} />);
 
     expect(
-      screen.getByRole('heading', { name: 'Editing: My Component' }),
+      screen.getByRole('heading', { name: 'My Component' }),
     ).toBeInTheDocument();
     expect(screen.queryByRole('tablist')).not.toBeInTheDocument();
   });
@@ -112,7 +112,7 @@ describe('StudioHeader', () => {
 
     expect(onTitleChange).toHaveBeenLastCalledWith('Renamed Component');
     expect(
-      screen.getByRole('heading', { name: 'Editing: Renamed Component' }),
+      screen.getByRole('heading', { name: 'Renamed Component' }),
     ).toBeInTheDocument();
     expect(
       screen.queryByRole('textbox', { name: 'Display name' }),
@@ -128,7 +128,7 @@ describe('StudioHeader', () => {
     await user.keyboard('{Escape}');
 
     expect(
-      screen.getByRole('heading', { name: 'Editing: My Component' }),
+      screen.getByRole('heading', { name: 'My Component' }),
     ).toBeInTheDocument();
   });
 
@@ -141,7 +141,13 @@ describe('StudioHeader', () => {
     await user.tab();
 
     expect(
-      screen.getByRole('heading', { name: 'Editing: My Component' }),
+      screen.getByRole('heading', { name: 'My Component' }),
     ).toBeInTheDocument();
+  });
+
+  it('renders no tabs when tabs are empty', () => {
+    render(<Harness tabs={[]} />);
+
+    expect(screen.queryByRole('tablist')).not.toBeInTheDocument();
   });
 });

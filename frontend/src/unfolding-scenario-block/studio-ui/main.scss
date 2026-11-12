@@ -1,7 +1,487 @@
 @import '../../studio';
+@import '../../shared/components/StudioHeader.css';
+// Palette classes set the block's colour variables; imported after the base
+// declarations so they win regardless of selector specificity luck.
+@import '../palettes';
 
 // Hide the "close" button at the bottom of the editor modal.
 // We want our own save and cancel buttons.
 .edit-xblock-modal > .modal-actions {
   display: none !important;
+}
+
+.us-editor {
+  --us-editor-sidebar-width: 268px;
+  --us-panel-padding: var(--pgn-spacing-spacer-4-5, 32px);
+
+  display: flex;
+  flex-direction: column;
+  // Fill the modal content, which the block's `studio.css` gives a definite
+  // height in both modes. The panel, not the modal, then scrolls, and the header
+  // and footer stay in view.
+  height: 100%;
+  // `clip`, not `hidden`: `hidden` makes this element the scroll container its
+  // sticky header and footer stick within, and it never scrolls. `clip` leaves
+  // them sticking to the modal's own scroller whenever that does scroll.
+  overflow: clip;
+}
+
+// Header and footer frame the scrolling panel: they must never shrink when space
+// is tight, so the panel absorbs the overflow instead.
+.us-editor .studio-header,
+.us-editor .us-editor-footer {
+  flex: 0 0 auto;
+}
+
+// Paragon already makes the header `position: sticky; top: 0`, but its
+// background token is undefined here (see the footer below), so content
+// scrolling under it showed through. Its `z-index: 1` (StudioHeader.css) stays
+// below the platform's fullscreen button (`z-index: 10`) so the button stays visible.
+.us-editor .studio-header {
+  background: var(--pgn-color-modal-content-bg, var(--pgn-color-white, #fff));
+}
+
+// Paragon's footer is `position: sticky` with `background-color:
+// var(--pgn-color-modal-content-bg)`, a token this Paragon build does not
+// define, so it rendered transparent and the scrolling panel showed through.
+// Give it an opaque background, and a stack above TinyMCE's floating toolbar
+// (its sink container sits at z-index 1300).
+.us-editor .us-editor-footer {
+  position: sticky;
+  bottom: 0;
+  z-index: 1400;
+  background: var(--pgn-color-modal-content-bg, var(--pgn-color-white, #fff));
+  // Separates the actions from the scrolling panel above them.
+  border-top: 1px solid var(--pgn-color-light-300, #dee2e6);
+}
+
+// Scoped above Paragon's `.pgn__modal-body` (padding/overflow), which is
+// appended after this stylesheet in Studio and would otherwise win the tie.
+.us-editor .us-editor-body {
+  flex: 1 1 auto;
+  // A flex item defaults to `min-height: auto`, so it refuses to shrink below
+  // its content: without this the body grows past the editor's fixed height and
+  // `overflow: hidden` clips it instead of letting the panel scroll.
+  min-height: 0;
+  padding: 0;
+  overflow: hidden;
+
+  // ModalDialog.Body wraps the sidebar and panel; its other children are
+  // scroll sentinels, not grid items.
+  > .pgn__modal-body-content {
+    display: grid;
+    grid-template-columns: var(--us-editor-sidebar-width) minmax(0, 1fr);
+    // One row that fills the body and is allowed to shrink, so the sidebar and
+    // panel can scroll instead of stretching to their content height.
+    grid-template-rows: minmax(0, 1fr);
+    height: 100%;
+    min-height: 0;
+  }
+}
+
+.us-editor-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  min-height: 0;
+  padding: var(--pgn-spacing-spacer-3, 16px);
+  border-right: 1px solid var(--pgn-color-light-300);
+  background-color: var(--pgn-color-light-100);
+  overflow-y: auto;
+  // Scrollable, but without a visible scrollbar (design asks for a clean panel).
+  // Scrolling itself is untouched: wheel, trackpad and keyboard all still work.
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.us-editor-nav-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--pgn-spacing-spacer-2, 8px);
+  min-height: 40px;
+  padding: 12px var(--pgn-spacing-spacer-2, 8px);
+  border-radius: var(--pgn-size-radius-xs, 8px);
+
+  &:hover {
+    background-color: var(--pgn-color-light-200, #f2f0ef);
+  }
+
+  &--active,
+  &--active:hover {
+    background-color: var(--pgn-color-light-300);
+  }
+}
+
+.us-editor-nav-link {
+  flex: 1 1 auto;
+  min-width: 0;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+  // The label is the scenario's heading, which is author text of any length: ellipsis here rather than truncating the string in JavaScript, so
+  // the full heading stays available in the row's `title`.
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+
+  // Stretched hit area: the label button selects from anywhere in its row
+  // (padding, gaps, error badge), not just its text. The drag handle and
+  // delete button sit above it and keep their own clicks.
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: var(--pgn-size-radius-xs, 8px);
+  }
+
+  &:focus-visible {
+    outline: none;
+  }
+
+  // Ring the whole row the button now covers, not just its text.
+  &:focus-visible::after {
+    outline: 2px solid var(--pgn-color-primary-500, #002855);
+    outline-offset: -2px;
+  }
+
+  // Placeholder for a scenario without a heading, so it reads as missing
+  // content rather than a heading the author typed.
+  &--untitled {
+    color: var(--pgn-color-gray-500);
+    font-style: italic;
+  }
+}
+
+.us-editor-drag-handle,
+.us-editor-nav-delete {
+  position: relative;
+  z-index: 1;
+}
+
+.us-editor-drag-handle {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--pgn-color-gray-500);
+  cursor: grab;
+  touch-action: none;
+
+  &:focus-visible {
+    outline: 2px solid var(--pgn-color-primary-500, #002855);
+    outline-offset: 2px;
+  }
+}
+
+.us-editor-nav-item--dragging {
+  opacity: 0.6;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 20%);
+}
+
+.us-editor-error-badge {
+  flex: 0 0 auto;
+}
+
+.us-editor-add-scenario {
+  display: flex;
+  align-items: center;
+  gap: var(--pgn-spacing-spacer-2, 8px);
+  white-space: nowrap;
+  min-height: 40px;
+  padding: 12px var(--pgn-spacing-spacer-2, 8px);
+  border: 0;
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
+}
+
+.us-editor-panel {
+  min-width: 0;
+  // Same reasoning as the sidebar: a grid item needs an explicit 0 minimum
+  // before its own scrollbar can appear.
+  min-height: 0;
+  padding: var(--us-panel-padding);
+  overflow-y: auto;
+  // Scrollable, but without a visible scrollbar (design asks for a clean panel).
+  // Scrolling itself is untouched: wheel, trackpad and keyboard all still work.
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* ---------- Scenario fields and feedback ---------- */
+
+.us-rich-text-label {
+  margin-bottom: var(--pgn-spacing-spacer-2, 8px);
+}
+
+.us-options-editor {
+  padding: var(--pgn-spacing-spacer-3, 16px);
+  border: 1px solid var(--pgn-color-light-300, #dee2e6);
+  border-radius: 4px;
+}
+
+.us-option {
+  // Fixed so the letter column lines up for A … Z and AA, and the feedback
+  // panel below can align with the input column.
+  --us-option-label-width: 1.25rem;
+  margin-bottom: var(--pgn-spacing-spacer-3, 16px);
+}
+
+.us-option-row {
+  display: grid;
+  grid-template-columns:
+    var(--us-option-label-width) minmax(0, 1fr) auto
+    auto;
+  align-items: center;
+  gap: var(--pgn-spacing-spacer-2, 8px);
+}
+
+.us-option-label {
+  color: var(--pgn-color-gray-700, #454545);
+}
+
+.us-option-input {
+  min-width: 0;
+}
+
+.us-editor-panel .us-editor-alert {
+  margin-bottom: var(--pgn-spacing-spacer-4, 24px);
+
+  ul {
+    padding-left: var(--pgn-spacing-spacer-4, 24px);
+    margin-bottom: var(--pgn-spacing-spacer-2, 8px);
+  }
+
+  // Field lists inside a section entry, and whichever list closes the alert.
+  ul ul,
+  ul:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.us-option-feedback {
+  // Line the panel up with the input column, not with the option label.
+  margin-top: var(--pgn-spacing-spacer-2, 8px);
+  margin-left: calc(
+    var(--us-option-label-width) + var(--pgn-spacing-spacer-2, 8px)
+  );
+  padding: var(--pgn-spacing-spacer-4, 24px);
+  border-radius: 4px;
+  background: var(--pgn-color-light-300, #eeeeee);
+}
+
+.us-feedback-type {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--pgn-spacing-spacer-2, 8px);
+}
+
+/* ---------- Section panels ---------- */
+
+.us-panel {
+  h4 {
+    margin-bottom: var(--pgn-spacing-spacer-4, 24px);
+  }
+}
+
+.us-section {
+  margin-bottom: var(--pgn-spacing-spacer-4-5, 32px);
+}
+
+.us-section-help {
+  color: var(--pgn-color-gray-600, #475569);
+}
+
+.us-field {
+  margin-bottom: var(--pgn-spacing-spacer-4, 24px);
+}
+
+// Paragon's `.pgn__form-control-set` (applied to every RadioSet) declares
+// `display: flex; flex-direction: column` and a sibling margin. The theme CSS
+// is appended *after* this file in Studio, so equal-specificity rules lose;
+// scoping under .us-panel keeps the grid layout authoritative.
+.us-panel .us-interaction-grid,
+.us-panel .us-swatch-grid {
+  display: grid;
+  align-items: stretch;
+
+  > * + * {
+    margin: 0;
+  }
+}
+
+.us-panel .us-interaction-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--pgn-spacing-spacer-4-5, 32px);
+}
+
+.us-panel .us-swatch-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--pgn-spacing-spacer-3, 16px);
+  // Clearance for the selected-state badge, which straddles the card corner.
+  margin-top: var(--pgn-spacing-spacer-3, 16px);
+}
+
+.us-panel .us-interaction-card,
+.us-panel .us-swatch {
+  position: relative;
+  display: block;
+  margin: 0;
+  padding: var(--pgn-spacing-spacer-2, 8px);
+  border: 2px solid var(--pgn-color-light-300, #dee2e6);
+  border-radius: 16px;
+  background: var(--pgn-color-white, #ffffff);
+  cursor: pointer;
+
+  > div {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+  }
+
+  .pgn__form-radio-input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  label {
+    margin-bottom: 0;
+    cursor: pointer;
+
+    // overlay is part of the label and covers the whole card, which anchors it
+    // (`position: relative` above; the label itself must stay unpositioned).
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      // The card's radius, so the corners outside its border stay inert.
+      border-radius: 16px;
+    }
+  }
+
+  &--selected {
+    border-color: var(--pgn-color-primary-500, #002855);
+    box-shadow: 0 0 0 1px var(--pgn-color-primary-500, #002855);
+  }
+
+  &:focus-within {
+    outline: 2px solid var(--pgn-color-primary-500, #002855);
+    outline-offset: 2px;
+  }
+}
+
+.us-panel .us-interaction-card {
+  padding: var(--pgn-spacing-spacer-4, 24px);
+
+  label {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--pgn-spacing-spacer-2, 8px);
+  }
+
+  .pgn__form-control-description {
+    color: var(--pgn-color-gray-600, #475569);
+    text-align: center;
+  }
+}
+
+.us-panel .us-interaction-card-icon {
+  color: var(--pgn-color-primary-500, #002855);
+}
+
+.us-panel .us-interaction-card-label {
+  font-weight: 700;
+}
+
+.us-panel .us-swatch-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pgn-spacing-spacer-2, 8px);
+}
+
+.us-panel .us-swatch-preview {
+  display: flex;
+  align-self: stretch;
+  gap: var(--pgn-spacing-spacer-2, 8px);
+  padding: var(--pgn-spacing-spacer-2, 8px);
+}
+
+.us-panel .us-swatch-tile {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: var(--pgn-spacing-spacer-2, 8px);
+  padding: var(--pgn-spacing-spacer-3, 16px) var(--pgn-spacing-spacer-2, 8px);
+  border-radius: 8px;
+  // Painted from the palette class on the tile itself, so the preview and the
+  // block share one definition of the colours.
+  background: var(--unfolding-scenario-color-bg-main);
+  color: var(--unfolding-scenario-color-text-content);
+
+  &--emphasis {
+    background: var(--unfolding-scenario-color-bg-emphasis);
+  }
+}
+
+.us-panel .us-swatch-rule {
+  display: block;
+  height: 3px;
+  border-radius: 9999px;
+  background: currentcolor;
+  opacity: 0.9;
+}
+
+.us-panel .us-swatch-sample {
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.us-panel .us-swatch-check {
+  position: absolute;
+  top: -10px;
+  right: -10px;
+  width: 24px;
+  height: 24px;
+  padding: 2px;
+  border-radius: 9999px;
+  background: var(--pgn-color-primary-500, #002855);
+  color: var(--pgn-color-white, #ffffff);
+}
+
+.us-swatch-name {
+  font-weight: 600;
+}
+
+.us-image-preview {
+  margin-top: var(--pgn-spacing-spacer-3, 16px);
+
+  img {
+    max-width: 150px;
+    border-radius: 8px;
+  }
 }

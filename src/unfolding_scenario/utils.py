@@ -1,3 +1,4 @@
+from exemplar_common.utils import strip_html_for_search
 import nh3
 
 
@@ -10,7 +11,7 @@ def sanitise_simple_html_body(value: str) -> str:
     The allowed tags and attributes are based on how TinyMCE implements the various styles.
 
     Use this for text that will be rendered as HTML; use
-    ``strip_html_for_search`` instead for text going into a search index.
+    strip_html_for_search instead for text going into a search index.
     """
     cleaner = nh3.Cleaner(
         tags={"p", "strong", "em", "span", "ul", "ol", "li", "pre", "blockquote"},
@@ -22,3 +23,15 @@ def sanitise_simple_html_body(value: str) -> str:
         },
     )
     return cleaner.clean(value)
+
+
+def is_blank_html(value: str | None) -> bool:
+    """
+    True when rich text would render as nothing.
+
+    Rich text bodies are stored as HTML, so a "filled in" body can still be
+    empty markup (``<p></p>``, ``<p><br></p>``, ``<p>&nbsp;</p>``). Pydantic's
+    ``min_length`` only measures the raw string, so this checks the
+    learner-visible text instead.
+    """
+    return not strip_html_for_search(value).strip()

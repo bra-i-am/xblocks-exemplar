@@ -45,8 +45,10 @@ if (!globalThis.PointerEvent) {
 }
 
 // https://jestjs.io/docs/manual-mocks#mocking-methods-which-are-not-implemented-in-jsdom
-// Required for the tinymce editor component.
-Object.defineProperty(window, 'matchMedia', {
+// Required for the tinymce editor component, which calls matchMedia while its
+// module is evaluated. Define it on the test environment's window: the `window`
+// name in this file is shadowed by the JSDOM instance created above.
+Object.defineProperty(globalThis, 'matchMedia', {
   writable: true,
   value: vi.fn().mockImplementation((query) => ({
     matches: false,

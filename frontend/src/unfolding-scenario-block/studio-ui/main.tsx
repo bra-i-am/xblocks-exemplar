@@ -1,15 +1,26 @@
+// Registered here (the bundle entry) rather than in the shared editor, so the
+// lists plugin is only pulled into this block's bundle and never loaded in
+// unit tests. TinyMCE core must be imported first: plugins reference the
+// global `tinymce`, and side-effect imports evaluate in source order.
+import 'tinymce/tinymce';
+import 'tinymce/plugins/lists';
 import type { XBlockConfig } from '../../types.ts';
-import { App } from './App.tsx';
+import StudioUI from './StudioUI';
 import {
   createXBlockRoot,
   getRoot,
-  saveStudioBlock,
   type XBlockRuntime,
 } from '@opencraft/xblock-react-utils';
 
 import type { Data } from '../apiTypes.ts';
 import styles from './main.scss?inline';
 import { XBlockConfigContext } from '../../lib/context.ts';
+import { StudioSaveError, classifySaveFailure } from './validation.ts';
+
+interface ServerErrorResponse {
+  responseJSON?: { error?: unknown };
+  statusText?: string;
+}
 
 export const renderBlock = (
   runtime: XBlockRuntime,
@@ -19,22 +30,43 @@ export const renderBlock = (
   const container = getRoot(element);
 
   const studioSaveUrl = runtime.handlerUrl(container, 'studio_save');
-  const save = (data: Data) => {
-    saveStudioBlock<Data>({
-      saveUrl: studioSaveUrl,
-      data,
-      runtime,
-      errorMessage: (response) =>
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        `Failed to save unfolding scenario block: ${(response as any).responseJSON.error}`,
+
+  // notifyOnError: false opts out of Studio's global ajaxError toast
+  const save = (data: Data) =>
+    new Promise<void>((resolve, reject) => {
+      const settings = {
+        type: 'POST',
+        url: studioSaveUrl,
+        data: JSON.stringify(data),
+        notifyOnError: false,
+      };
+      $.ajax(settings)
+        .done(() => {
+          runtime.notify('save', { state: 'start' });
+          runtime.notify('save', { state: 'end' });
+          resolve();
+        })
+        .fail((response: ServerErrorResponse) => {
+          const failure = classifySaveFailure(response.responseJSON?.error);
+          if ('rejection' in failure) {
+            reject(new StudioSaveError(failure.rejection));
+            return;
+          }
+          runtime.notify('error', {
+            title: 'Save Error',
+            message: `Failed to save unfolding scenario block: ${
+              failure.message || response.statusText || 'unknown error'
+            }`,
+          });
+          resolve();
+        });
     });
-  };
 
   const cancel = () => runtime.notify('cancel', {});
 
   createXBlockRoot({ runtime, element, config: context.config, styles })(
     <XBlockConfigContext.Provider value={context.config}>
-      <App initialData={context.data} onSave={save} onCancel={cancel} />
+      <StudioUI initialData={context.data} onSave={save} onCancel={cancel} />
     </XBlockConfigContext.Provider>,
   );
 };

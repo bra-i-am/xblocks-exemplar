@@ -79,14 +79,7 @@ describe('StudioUi', () => {
     it('renders the header as the editor title', () => {
       renderStudio();
       expect(
-        screen.getByRole('heading', { name: 'Editing: Key Concepts' }),
-      ).toBeInTheDocument();
-    });
-
-    it('shows a placeholder title when the header is empty', () => {
-      renderStudio({ header: '' });
-      expect(
-        screen.getByRole('heading', { name: 'Editing: <Untitled>' }),
+        screen.getByRole('heading', { name: 'Key Concepts' }),
       ).toBeInTheDocument();
     });
 
@@ -286,7 +279,7 @@ describe('StudioUi', () => {
 
       await renameHeader(user, 'New Header');
       expect(
-        screen.getByRole('heading', { name: 'Editing: New Header' }),
+        screen.getByRole('heading', { name: 'New Header' }),
       ).toBeInTheDocument();
     });
 
