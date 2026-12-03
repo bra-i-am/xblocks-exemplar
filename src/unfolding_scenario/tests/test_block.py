@@ -1,6 +1,8 @@
 import json
 from typing import Literal
 
+import pytest
+
 from webob import Request
 from xblock.field_data import DictFieldData
 from xblock.fields import ScopeIds
@@ -195,3 +197,163 @@ def test_index_dictionary_malformed_content():
     result = block.index_dictionary()
 
     assert result["content"]["unfolding_scenario_content"] == ""
+
+
+def test_block_update_data_with_color_variant():
+    """Saving a color variant persists it in the scenario data."""
+    block = make_block()
+
+    response = block.handle(
+        "studio_save",
+        make_request(
+            "POST",
+            {
+                "displayName": "test",
+                "scenarioData": {**VALID_DATA, "colorVariant": "primary-navy"},
+            },
+        ),
+    )
+
+    assert response.status == "200 OK"
+    assert block.scenario_data["colorVariant"] == "primary-navy"
+
+
+def test_block_update_data_null_color_variant_saves_default():
+    """Saving without a palette stores the default one."""
+    block = make_block()
+
+    response = block.handle(
+        "studio_save",
+        make_request(
+            "POST",
+            {
+                "displayName": "test",
+                "scenarioData": {**VALID_DATA, "colorVariant": None},
+            },
+        ),
+    )
+
+    assert response.status == "200 OK"
+    assert block.scenario_data["colorVariant"] == "primary-navy"
+
+
+def test_block_default_color_variant():
+    """New blocks start with the default palette."""
+    assert make_block().scenario_data["colorVariant"] == "primary-navy"
+
+
+@pytest.mark.parametrize("view", ["student_view", "studio_view"])
+@pytest.mark.parametrize("stored", [None, "primary-retired"])
+def test_views_resolve_color_variant(view, stored):
+    """Every view gets the default palette when none, or a dropped one, is stored."""
+    block = make_block(scenario_data={**VALID_DATA, "colorVariant": stored})
+
+    args = getattr(block, view)().to_dict()["json_init_args"]
+
+    assert args["data"]["scenarioData"]["colorVariant"] == "primary-navy"
+    # The stored value is left for the author's next save to replace.
+    assert block.scenario_data["colorVariant"] == stored
+
+
+def test_block_update_data_reject_missing_required_field():
+    """Missing required fields produce grouped errors with field locations."""
+    block = make_block()
+
+    response = block.handle(
+        "studio_save",
+        make_request(
+            "POST",
+            {
+                "displayName": "test",
+                "scenarioData": {
+                    **VALID_DATA,
+                    "introduction": {
+                        **VALID_DATA["introduction"],
+                        "heading": "",
+                    },
+                },
+            },
+        ),
+    )
+
+    assert response.status == "400 Bad Request"
+    error = response.json_body["error"]
+    assert error == {"string_too_short": ["scenarioData.introduction.heading"]}
+
+    # the changes haven't been persisted
+    assert block.scenario_data["introduction"]["heading"] == "An example scenario"
+
+
+def test_block_update_data_reject_blank_rich_text():
+    """Rich text that renders as nothing is rejected, not just empty strings."""
+    block = make_block()
+
+    response = block.handle(
+        "studio_save",
+        make_request(
+            "POST",
+            {
+                "displayName": "test",
+                "scenarioData": {
+                    **VALID_DATA,
+                    "introduction": {
+                        **VALID_DATA["introduction"],
+                        "description": "<p>&nbsp;</p>",
+                    },
+                },
+            },
+        ),
+    )
+
+    assert response.status == "400 Bad Request"
+    assert response.json_body["error"] == {
+        "blank_html": ["scenarioData.introduction.description"]
+    }
+
+
+def test_block_update_data_reject_scenario_count():
+    """The scenario count limits are enforced server-side."""
+    block = make_block()
+
+    def save(scenarios):
+        return block.handle(
+            "studio_save",
+            make_request(
+                "POST",
+                {
+                    "displayName": "test",
+                    "scenarioData": {**VALID_DATA, "scenarios": scenarios},
+                },
+            ),
+        )
+
+    scenario = VALID_DATA["scenarios"][0]
+
+    too_few = save([])
+    assert too_few.status == "400 Bad Request"
+    assert too_few.json_body["error"] == {"min_items": ["scenarioData.scenarios"]}
+
+    too_many = save([scenario] * 6)
+    assert too_many.status == "400 Bad Request"
+    assert too_many.json_body["error"] == {"max_items": ["scenarioData.scenarios"]}
+
+
+def test_block_update_data_reject_unknown_color_variant():
+    """Background colours outside the theme registry are rejected."""
+    block = make_block()
+
+    response = block.handle(
+        "studio_save",
+        make_request(
+            "POST",
+            {
+                "displayName": "test",
+                "scenarioData": {**VALID_DATA, "colorVariant": "not-a-variant"},
+            },
+        ),
+    )
+
+    assert response.status == "400 Bad Request"
+    assert response.json_body["error"] == {
+        "literal_error": ["scenarioData.colorVariant"]
+    }

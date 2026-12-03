@@ -3,6 +3,7 @@ Unfolding Scenario XBlock's main module.
 """
 
 import logging
+from collections import defaultdict
 
 from pydantic import ValidationError
 from web_fragments.fragment import Fragment
@@ -11,11 +12,19 @@ from xblock.exceptions import JsonHandlerError
 from xblock.fields import Scope, String, Dict
 from xblock.utils.resources import ResourceLoader
 
-from unfolding_scenario.types import Data, ScenarioData, InteractionType
-from exemplar_common.utils import strip_html_for_search
+from unfolding_scenario.types import (
+    Data,
+    ScenarioData,
+    InteractionType,
+    resolve_colour_variant,
+)
+from exemplar_common.utils import loc_to_dot_sep, strip_html_for_search
 from exemplar_common.xblock_config import get_xblock_config, XBlockView
 
 logger = logging.getLogger(__name__)
+
+# Path used for model-level errors, which have an empty location.
+ROOT_PATH = "scenarioData"
 resource_loader = ResourceLoader(__name__)
 
 DEFAULT_SCENARIO_DATA = ScenarioData(
@@ -103,6 +112,19 @@ class UnfoldingScenarioXBlock(XBlock):
         help="All the content of the block: the introduction, scenarios and outcome",
     )
 
+    def _scenario_data_for_views(self) -> dict:
+        """
+        The stored content with the palette resolved, so every view has one:
+        blocks saved without a palette, or with one the theme has since dropped,
+        get the default. The stored value is replaced when the author next saves.
+        """
+        return {
+            **self.scenario_data,
+            "colorVariant": resolve_colour_variant(
+                self.scenario_data.get("colorVariant")
+            ),
+        }
+
     def _render_preview(self, *, is_studio: bool) -> Fragment:
         """
         Student view for the Unfolding Scenario XBlock.
@@ -125,7 +147,7 @@ class UnfoldingScenarioXBlock(XBlock):
                 ),
                 "data": {
                     "displayName": self.display_name,
-                    "scenarioData": self.scenario_data,
+                    "scenarioData": self._scenario_data_for_views(),
                     "usageId": self.usage_key,
                 },
                 "config": get_xblock_config(self.context_key, view=view),
@@ -161,7 +183,7 @@ class UnfoldingScenarioXBlock(XBlock):
                 ),
                 "data": {
                     "displayName": self.display_name,
-                    "scenarioData": self.scenario_data,
+                    "scenarioData": self._scenario_data_for_views(),
                 },
                 "config": get_xblock_config(self.context_key, XBlockView.STUDIO),
             },
@@ -177,10 +199,14 @@ class UnfoldingScenarioXBlock(XBlock):
             block_data = Data.model_validate(data)
         except ValidationError as e:
             logger.exception("Invalid data received from studio.")
-            message = "\n".join(
-                f"Field: {err['loc']}. Error: {err['msg']}" for err in e.errors()
+            issues: defaultdict[str, set[str]] = defaultdict(set)
+            for item in e.errors():
+                # The raw Pydantic error type; the studio editor maps types to
+                # its own copy (`studio-ui/validation.ts`).
+                issues[item["type"]].add(loc_to_dot_sep(item["loc"]) or ROOT_PATH)
+            raise JsonHandlerError(
+                400, {code: sorted(paths) for code, paths in issues.items()}
             )
-            raise JsonHandlerError(400, message)
 
         self.display_name = block_data.displayName
         self.scenario_data = block_data.scenarioData.model_dump()

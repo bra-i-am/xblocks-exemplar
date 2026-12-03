@@ -58,7 +58,7 @@ describe('Studio UI', () => {
     renderWithConfig(<StudioUI initData={defaultInitData} />);
 
     expect(
-      screen.getByRole('heading', { name: 'Editing: Carousel Editor' }),
+      screen.getByRole('heading', { name: 'Carousel Editor' }),
     ).toBeInTheDocument();
     expect(screen.getByRole('tab', { name: 'Content' })).toHaveAttribute(
       'aria-selected',

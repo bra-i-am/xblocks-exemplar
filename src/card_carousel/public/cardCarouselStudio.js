@@ -18588,23 +18588,8 @@ function MN({ liveData: e }) {
 		]
 	});
 }
-// src/shared/components/constants.ts
-var NN = [
-	{
-		key: "content",
-		label: "Content"
-	},
-	{
-		key: "settings",
-		label: "Settings"
-	},
-	{
-		key: "json",
-		label: "JSON"
-	}
-];
 // src/shared/components/StudioHeader.tsx
-function PN({ title: e, onTitleChange: t, activeTab: n, tabs: r = NN }) {
+function NN({ title: e, onTitleChange: t, activeTab: n, tabs: r }) {
 	let [i, a] = (0, I.useState)(!1);
 	return /* @__PURE__ */ (0, L.jsx)(eu.Header, {
 		className: "shadow-sm studio-header",
@@ -18625,21 +18610,17 @@ function PN({ title: e, onTitleChange: t, activeTab: n, tabs: r = NN }) {
 					className: "h3 col pl-0",
 					children: /* @__PURE__ */ (0, L.jsxs)("div", {
 						className: "d-flex flex-row align-items-center mt-1",
-						children: [
-							"Editing: ",
-							e || "<Untitled>",
-							/* @__PURE__ */ (0, L.jsx)(ue, {
-								alt: "Edit display name",
-								className: "studio-header-title-edit",
-								size: "sm",
-								src: Yr,
-								onClick: () => a(!0)
-							})
-						]
+						children: [e, /* @__PURE__ */ (0, L.jsx)(ue, {
+							alt: "Edit display name",
+							className: "studio-header-title-edit",
+							size: "sm",
+							src: Yr,
+							onClick: () => a(!0)
+						})]
 					})
 				}) }),
 				/* @__PURE__ */ (0, L.jsx)(Me.Spacer, {}),
-				r.length > 0 && /* @__PURE__ */ (0, L.jsx)(_u, {
+				r && r.length > 0 && n !== void 0 && /* @__PURE__ */ (0, L.jsx)(_u, {
 					role: "tablist",
 					variant: "button-group",
 					activeKey: n,
@@ -18657,9 +18638,24 @@ function PN({ title: e, onTitleChange: t, activeTab: n, tabs: r = NN }) {
 		})
 	});
 }
+// src/shared/components/constants.ts
+var PN = [
+	{
+		key: "content",
+		label: "Content"
+	},
+	{
+		key: "settings",
+		label: "Settings"
+	},
+	{
+		key: "json",
+		label: "JSON"
+	}
+];
 // src/card/common/studio-ui/StudioForm.tsx
 function FN({ id: e, contentTab: t, settingsTab: n }) {
-	let r = NN[0].key, [i, a] = (0, I.useState)(r), { values: o, setFieldValue: s } = ey(), c = !!bp()?.enable_json_editing, l = c ? NN : NN.filter((e) => e.key !== "json");
+	let r = PN[0].key, [i, a] = (0, I.useState)(r), { values: o, setFieldValue: s } = ey(), c = !!bp()?.enable_json_editing, l = c ? PN : PN.filter((e) => e.key !== "json");
 	return /* @__PURE__ */ (0, L.jsx)(wy, { children: /* @__PURE__ */ (0, L.jsx)(Qn, {
 		id: e,
 		activeKey: i,
@@ -18668,7 +18664,7 @@ function FN({ id: e, contentTab: t, settingsTab: n }) {
 		children: /* @__PURE__ */ (0, L.jsxs)("div", {
 			className: "studio-ui card-studio",
 			children: [
-				/* @__PURE__ */ (0, L.jsx)(PN, {
+				/* @__PURE__ */ (0, L.jsx)(NN, {
 					activeTab: i,
 					title: o.displayName,
 					onTitleChange: (e) => s("displayName", e),

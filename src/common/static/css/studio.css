@@ -7,6 +7,47 @@ html {
     font-size: 100%;
 }
 
+/*
+* Full screen: this editor fills the modal exactly and scrolls its own panel, so
+* stop the platform's modal content from scrolling as well (that was the second
+* scrollbar, and it carried the editor's header and footer out of view).
+*/
+.modal-window.modal-fullscreen.modal-type-unfolding_scenario div.modal-content {
+    overflow: hidden;
+}
+
+/*
+* Normal modal: the platform fixes the editor modal's content at 435px (capped at
+* `100vh - 144px` in the authoring MFE iframe) and scrolls it, which carried this
+* editor's header and footer out of view. Size it here instead, in CSS: the
+* platform centres the modal (`resize()`) right after the block's JS init, before
+* React has rendered, so the height must not depend on the editor's content.
+* Full screen is left to the platform's own flex chain.
+*/
+.modal-window.modal-editor.modal-type-unfolding_scenario:not(.modal-fullscreen) .edit-xblock-modal div.modal-content {
+    height: calc(100vh - 8rem);
+    min-height: 635px;
+    max-height: none;
+}
+
+/*
+* Pass that height down to the block (the editor's shadow host), so the editor
+* can fill it with `height: 100%` in both modes. The platform does the same for
+* full screen only.
+*/
+.modal-window.modal-type-unfolding_scenario .edit-xblock-modal div.modal-content {
+    display: flex;
+    flex-direction: column;
+}
+
+.modal-window.modal-type-unfolding_scenario div.xblock-editor,
+.modal-window.modal-type-unfolding_scenario div.xblock-studio_view {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    min-height: 0;
+}
+
 /* Remove the padding on of the modal window, we want the full control */
 [class*="view-"] .modal-window {
     padding: 1px;

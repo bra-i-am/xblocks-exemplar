@@ -1,0 +1,64 @@
+// Colour palettes authors choose between.
+//
+// Applying the class is the whole mechanism: no colour values live in
+// TypeScript. The values are theme application tokens (`--unfolding-scenario-*`, produced by
+// edx-simple-theme through `paragon build-tokens`) with the design fallback, so
+// the block still looks right where the theme CSS is absent (e.g. the SDK
+// workbench).
+//
+// The wrapper selector is compound on purpose: the block declares these
+// variables on `.xblock-unfolding-scenario-wrapper` itself, at the same
+// specificity, so a bare `.us-palette-*` would only win by import order. The
+// `.us-editor` scope covers the studio's palette swatches, which are miniature
+// copies of the block.
+//
+// Adding a palette means adding a block here *and* an id in `palettes.ts`; the
+// backend's `ColourVariantId` literal and the contract tests keep them in step.
+
+.xblock-unfolding-scenario-wrapper.us-palette-primary-navy,
+.us-editor .us-palette-primary-navy {
+  --unfolding-scenario-color-bg-main: var(
+    --unfolding-scenario-color-background-main-navy,
+    #002855
+  );
+  --unfolding-scenario-color-bg-emphasis: var(
+    --unfolding-scenario-color-navy-900,
+    #001124
+  );
+  --unfolding-scenario-color-text-content: var(
+    --unfolding-scenario-color-text-pure-white,
+    #ffffff
+  );
+}
+
+.xblock-unfolding-scenario-wrapper.us-palette-primary-blue,
+.us-editor .us-palette-primary-blue {
+  --unfolding-scenario-color-bg-main: var(
+    --unfolding-scenario-color-background-main-blue,
+    #0070f0
+  );
+  --unfolding-scenario-color-bg-emphasis: var(
+    --unfolding-scenario-color-blue-800,
+    #003e84
+  );
+  --unfolding-scenario-color-text-content: var(
+    --unfolding-scenario-color-text-pure-white,
+    #ffffff
+  );
+}
+
+.xblock-unfolding-scenario-wrapper.us-palette-primary-lake,
+.us-editor .us-palette-primary-lake {
+  --unfolding-scenario-color-bg-main: var(
+    --unfolding-scenario-color-background-main-lake,
+    #46b1ef
+  );
+  --unfolding-scenario-color-bg-emphasis: var(
+    --unfolding-scenario-color-lake-900,
+    #1d4a64
+  );
+  --unfolding-scenario-color-text-content: var(
+    --unfolding-scenario-color-text-main-navy,
+    #002855
+  );
+}

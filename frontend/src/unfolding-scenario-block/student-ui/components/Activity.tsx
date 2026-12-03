@@ -54,6 +54,7 @@ export const Activity = ({ data, onExit }: ActivityProps) => {
         data.outcome && (
           <OutcomeComponent
             outcome={data.outcome}
+            interactionType={data.interactionType}
             scenarios={data.scenarios}
             selectedOptions={selectedOptions}
             onRestart={() => setModalType('restart')}

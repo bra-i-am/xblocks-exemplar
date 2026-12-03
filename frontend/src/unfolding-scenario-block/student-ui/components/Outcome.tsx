@@ -1,11 +1,16 @@
 import { useWindowSize, breakpoints } from '@openedx/paragon';
 import { Button, Icon } from '@openedx/paragon';
-import { type Outcome, type Scenario } from '../../apiTypes';
+import {
+  type InteractionType,
+  type Outcome,
+  type Scenario,
+} from '../../apiTypes';
 import { Close, Replay } from '@openedx/paragon/icons';
 import { OutcomeSelectedOptions } from './OutcomeSelectedOptions';
 
 interface OutcomeProps {
   outcome: Outcome;
+  interactionType: InteractionType;
   scenarios: Scenario[];
   selectedOptions: Map<number, number>;
   onRestart: () => void;
@@ -15,6 +20,7 @@ interface OutcomeProps {
 
 export const OutcomeComponent = ({
   outcome,
+  interactionType,
   scenarios,
   selectedOptions,
   onRestart,
@@ -42,7 +48,9 @@ export const OutcomeComponent = ({
           className="text-interact-content pb-3"
           dangerouslySetInnerHTML={{ __html: outcome.description }}
         />
-        {outcome.displaySelectedOptions && (
+        {/* Only "Select One" locks in the learner's choices, so the record is
+            never shown for "Explore" even if the saved flag says otherwise. */}
+        {outcome.displaySelectedOptions && interactionType === 'SelectOne' && (
           <OutcomeSelectedOptions
             scenarios={scenarios}
             selectedOptions={selectedOptions}

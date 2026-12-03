@@ -69,7 +69,7 @@ describe('Studio UI', () => {
     renderWithConfig(<StudioUI initData={defaultInitData} />);
 
     expect(
-      screen.getByRole('heading', { name: 'Editing: Card Grid Editor' }),
+      screen.getByRole('heading', { name: 'Card Grid Editor' }),
     ).toBeInTheDocument();
     expect(screen.getByRole('tab', { name: 'Content' })).toHaveAttribute(
       'aria-selected',
@@ -154,7 +154,7 @@ describe('Studio UI', () => {
     await user.type(titleInput, 'Renamed Grid{Enter}');
 
     expect(
-      screen.getByRole('heading', { name: 'Editing: Renamed Grid' }),
+      screen.getByRole('heading', { name: 'Renamed Grid' }),
     ).toBeInTheDocument();
   });
 

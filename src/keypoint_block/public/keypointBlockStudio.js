@@ -12703,7 +12703,7 @@ var mg = [
 	}
 ];
 // src/shared/components/StudioHeader.tsx
-function hg({ title: e, onTitleChange: t, activeTab: n, tabs: r = mg }) {
+function hg({ title: e, onTitleChange: t, activeTab: n, tabs: r }) {
 	let [i, a] = (0, k.useState)(!1);
 	return /* @__PURE__ */ (0, B.jsx)(tp.Header, {
 		className: "shadow-sm studio-header",
@@ -12724,21 +12724,17 @@ function hg({ title: e, onTitleChange: t, activeTab: n, tabs: r = mg }) {
 					className: "h3 col pl-0",
 					children: /* @__PURE__ */ (0, B.jsxs)("div", {
 						className: "d-flex flex-row align-items-center mt-1",
-						children: [
-							"Editing: ",
-							e || "<Untitled>",
-							/* @__PURE__ */ (0, B.jsx)(ns, {
-								alt: "Edit display name",
-								className: "studio-header-title-edit",
-								size: "sm",
-								src: qo,
-								onClick: () => a(!0)
-							})
-						]
+						children: [e, /* @__PURE__ */ (0, B.jsx)(ns, {
+							alt: "Edit display name",
+							className: "studio-header-title-edit",
+							size: "sm",
+							src: qo,
+							onClick: () => a(!0)
+						})]
 					})
 				}) }),
 				/* @__PURE__ */ (0, B.jsx)(H.Spacer, {}),
-				r.length > 0 && /* @__PURE__ */ (0, B.jsx)(hp, {
+				r && r.length > 0 && n !== void 0 && /* @__PURE__ */ (0, B.jsx)(hp, {
 					role: "tablist",
 					variant: "button-group",
 					activeKey: n,
