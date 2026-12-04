@@ -1,5 +1,5 @@
 import { Icon, IconButton, Button } from '@openedx/paragon';
-import { ArrowOutward, ArrowBack } from '@openedx/paragon/icons';
+import { ArrowOutward, KeyboardReturn } from '@openedx/paragon/icons';
 import { OptionComponent } from './OptionComponent';
 import {
   type InteractionType,
@@ -115,7 +115,7 @@ const ScenarioOptions = ({
   <div className="p-4 h-100 w-100 d-flex flex-column bg-interact-default">
     <IconButton
       className="text-icon-action-sec-neutral"
-      src={ArrowBack}
+      src={KeyboardReturn}
       alt="Return"
       onClick={onBack}
     />

@@ -1,5 +1,5 @@
 import { Icon, IconButton, Button } from '@openedx/paragon';
-import { ArrowOutward, ArrowBack } from '@openedx/paragon/icons';
+import { ArrowOutward, KeyboardReturn } from '@openedx/paragon/icons';
 import { OptionComponent } from './OptionComponent';
 import { type Scenario } from '@/unfolding-scenario-block/apiTypes';
 import { OptionFeedbackContent } from './OptionFeedback';
@@ -59,7 +59,7 @@ export const DesktopScenarioView = ({
             <div className="d-flex mr-3 align-items-center">
               <IconButton
                 className="text-icon-action-sec-neutral"
-                src={ArrowBack}
+                src={KeyboardReturn}
                 alt="Return"
                 onClick={() => onSelectOption(null)}
               />
