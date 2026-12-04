@@ -12,7 +12,7 @@ import {
 import {
   Cancel,
   CheckCircleOutline,
-  KeyboardReturn,
+  ArrowBack,
   Warning,
 } from '@openedx/paragon/icons';
 
@@ -42,7 +42,7 @@ export const OptionFeedback = ({
         <OptionFeedbackContent option={option} />
         <IconButton
           className="text-icon-action-sec-neutral"
-          src={KeyboardReturn}
+          src={ArrowBack}
           alt="Return"
           onClick={onReturn}
         />
