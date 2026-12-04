@@ -1,5 +1,6 @@
 import {
   createXBlockRoot,
+  getRoot,
   type XBlockConfig,
   type XBlockRuntime,
 } from '@opencraft/xblock-react-utils';
@@ -7,12 +8,15 @@ import type { Data } from '../apiTypes.ts';
 import { App } from './App.tsx';
 import styles from './main.scss?inline';
 
-export const renderBlock = async (
+export const renderBlock = (
   runtime: XBlockRuntime,
-  element: HTMLDivElement,
+  element: Element | JQuery<Element>,
   context: { data: Data; config: XBlockConfig },
 ) => {
-  createXBlockRoot({ runtime, element, config: context.config, styles })(
-    <App usageId={element.dataset.usageId || ''} data={context.data} />,
+  const root = getRoot(element);
+  const usageId = root.getAttribute('data-usage-id') ?? '';
+
+  createXBlockRoot({ runtime, element: root, config: context.config, styles })(
+    <App usageId={usageId} data={context.data} />,
   );
 };
