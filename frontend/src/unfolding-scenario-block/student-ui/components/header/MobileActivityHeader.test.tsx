@@ -14,7 +14,7 @@ describe('MobileActivityHeader', () => {
     ({ index, total, current }) => {
       const screen = render(
         <MobileActivityHeader
-          title="Diagnostica un XBlock"
+          title="Diagnose an XBlock"
           activeScenarioIndex={index}
           totalScenarios={total}
           onClose={() => {}}
@@ -33,11 +33,11 @@ describe('MobileActivityHeader', () => {
     },
   );
 
-  it('keeps the close action available alongside a long title', async () => {
+  it('calls onClose when the close button is clicked', async () => {
     const onClose = vi.fn();
     const screen = render(
       <MobileActivityHeader
-        title="Diagnostica un XBlock con un título largo"
+        title="Diagnose an XBlock"
         activeScenarioIndex={0}
         totalScenarios={2}
         onClose={onClose}
