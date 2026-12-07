@@ -252,7 +252,7 @@ B.propTypes = {
 	skeletonWidth: void 0
 };
 // node_modules/.pnpm/@openedx+paragon@23.23.2_@types+node@24.19.2_@types+react@18.3.31_jquery@4.0.0_popper.j_4d3d78a27b7b6469417ee8e6fd4ead53/node_modules/@openedx/paragon/dist/Card/CardFallbackDefaultImage.js
-var V = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAXwAAACMCAYAAAB/AhJnAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAH6SURBVHgB7dRBEYBADACxwuDf5j0QUXywiYhc7zk7APzd3gNAgvABIoQPECF8gAjhA0QIHyBC+AARwgeIED5AhPABIoQPECF8gAjhA0QIHyBC+AARwgeIED5AhPABIoQPECF8gAjhA0QIHyBC+AARwgeIED5AhPABIoQPECF8gAjhA0QIHyBC+AARwgeIED5AhPABIoQPECF8gAjhA0QIHyBC+AARwgeIED5AhPABIoQPECF8gAjhA0QIHyBC+AARwgeIED5AhPABIoQPECF8gAjhA0QIHyBC+AARwgeIED5AhPABIoQPECF8gAjhA0QIHyBC+AARwgeIED5AhPABIoQPECF8gAjhA0QIHyBC+AARwgeIED5AhPABIoQPECF8gAjhA0QIHyBC+AARwgeIED5AhPABIoQPECF8gAjhA0QIHyBC+AARwgeIED5AhPABIoQPECF8gAjhA0QIHyBC+AARwgeIED5AhPABIoQPECF8gAjhA0QIHyBC+AARwgeIED5AhPABIoQPECF8gAjhA0QIHyBC+AARwgeIED5AhPABIoQPECF8gAjhA0QIHyBC+AARwgeIED5AhPABIoQPECF8gAjhA0QIHyBC+AARwgeIED5AhPABIoQPECF8gAjhA0QIHyBC+AARwgeIED5AhPABIp4BaNpp2Q/3/wfPkGyXOQAAAABJRU5ErkJggg==", H = 140, U = 41, W = /*#__PURE__*/ m.forwardRef(({ src: e, fallbackSrc: t, srcAlt: n, logoSrc: r, fallbackLogoSrc: i, logoAlt: a, skeletonHeight: o, skeletonWidth: s, logoSkeleton: c, logoSkeletonHeight: l, logoSkeletonWidth: u, className: d, imageLoadingType: f, skeletonDuringImageLoad: h }, g) => {
+var V = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAXwAAACMCAYAAAB/AhJnAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAH6SURBVHgB7dRBEYBADACxwuDf5j0QUXywiYhc7zk7APzd3gNAgvABIoQPECF8gAjhA0QIHyBC+AARwgeIED5AhPABIoQPECF8gAjhA0QIHyBC+AARwgeIED5AhPABIoQPECF8gAjhA0QIHyBC+AARwgeIED5AhPABIoQPECF8gAjhA0QIHyBC+AARwgeIED5AhPABIoQPECF8gAjhA0QIHyBC+AARwgeIED5AhPABIoQPECF8gAjhA0QIHyBC+AARwgeIED5AhPABIoQPECF8gAjhA0QIHyBC+AARwgeIED5AhPABIoQPECF8gAjhA0QIHyBC+AARwgeIED5AhPABIoQPECF8gAjhA0QIHyBC+AARwgeIED5AhPABIoQPECF8gAjhA0QIHyBC+AARwgeIED5AhPABIoQPECF8gAjhA0QIHyBC+AARwgeIED5AhPABIoQPECF8gAjhA0QIHyBC+AARwgeIED5AhPABIoQPECF8gAjhA0QIHyBC+AARwgeIED5AhPABIoQPECF8gAjhA0QIHyBC+AARwgeIED5AhPABIoQPECF8gAjhA0QIHyBC+AARwgeIED5AhPABIoQPECF8gAjhA0QIHyBC+AARwgeIED5AhPABIoQPECF8gAjhA0QIHyBC+AARwgeIED5AhPABIp4BaNpp2Q/3/wfPkGyXOQAAAABJRU5ErkJggg==", te = 140, H = 41, U = /*#__PURE__*/ m.forwardRef(({ src: e, fallbackSrc: t, srcAlt: n, logoSrc: r, fallbackLogoSrc: i, logoAlt: a, skeletonHeight: o, skeletonWidth: s, logoSkeleton: c, logoSkeletonHeight: l, logoSkeletonWidth: u, className: d, imageLoadingType: f, skeletonDuringImageLoad: h }, g) => {
 	let { orientation: _, isLoading: v } = (0, m.useContext)(k), [y, b] = (0, m.useState)(!1), [x, S] = (0, m.useState)(!1), C = `pgn__card-wrapper-image-cap ${_}`, w = () => /*#__PURE__*/ m.createElement(P, {
 		containerClassName: "pgn__card-image-cap-loader",
 		height: _ === "horizontal" ? "100%" : o,
@@ -289,7 +289,7 @@ var V = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAXwAAACMCAYAAAB/AhJnAAAAC
 		loading: f
 	})));
 });
-W.propTypes = {
+U.propTypes = {
 	className: C.default.string,
 	src: C.default.string,
 	fallbackSrc: C.default.string,
@@ -304,7 +304,7 @@ W.propTypes = {
 	logoSkeletonWidth: C.default.number,
 	imageLoadingType: C.default.oneOf(["eager", "lazy"]),
 	skeletonDuringImageLoad: C.default.bool
-}, W.defaultProps = {
+}, U.defaultProps = {
 	src: void 0,
 	fallbackSrc: V,
 	logoSrc: void 0,
@@ -312,16 +312,16 @@ W.propTypes = {
 	className: void 0,
 	srcAlt: void 0,
 	logoAlt: void 0,
-	skeletonHeight: H,
+	skeletonHeight: te,
 	logoSkeleton: !1,
-	logoSkeletonHeight: U,
+	logoSkeletonHeight: H,
 	skeletonWidth: void 0,
 	logoSkeletonWidth: void 0,
 	imageLoadingType: "eager",
 	skeletonDuringImageLoad: !1
 };
 // node_modules/.pnpm/@openedx+paragon@23.23.2_@types+node@24.19.2_@types+react@18.3.31_jquery@4.0.0_popper.j_4d3d78a27b7b6469417ee8e6fd4ead53/node_modules/@openedx/paragon/dist/Card/CardStatus.js
-var G = /*#__PURE__*/ m.forwardRef(({ className: e, children: t, variant: n, icon: r, title: i, actions: a, ...o }, s) => {
+var W = /*#__PURE__*/ m.forwardRef(({ className: e, children: t, variant: n, icon: r, title: i, actions: a, ...o }, s) => {
 	let { isLoading: c } = (0, m.useContext)(k);
 	return c ? /*#__PURE__*/ m.createElement("div", {
 		className: (0, p.default)("pgn__card-status", e),
@@ -336,7 +336,7 @@ var G = /*#__PURE__*/ m.forwardRef(({ className: e, children: t, variant: n, ico
 		src: r
 	}), /*#__PURE__*/ m.createElement("div", { className: "pgn__card-status__message-content" }, i && /*#__PURE__*/ m.createElement("div", { className: "pgn__card-status__heading" }, i), t)), !!a && /*#__PURE__*/ m.createElement("div", { className: "pgn__card-status__actions" }, a));
 });
-G.propTypes = {
+W.propTypes = {
 	children: C.default.node.isRequired,
 	className: C.default.string,
 	icon: C.default.func,
@@ -348,7 +348,7 @@ G.propTypes = {
 	]),
 	title: C.default.oneOfType([C.default.element, C.default.string]),
 	actions: C.default.node
-}, G.defaultProps = {
+}, W.defaultProps = {
 	className: void 0,
 	icon: void 0,
 	variant: "warning",
@@ -356,11 +356,11 @@ G.propTypes = {
 	actions: void 0
 };
 // node_modules/.pnpm/@openedx+paragon@23.23.2_@types+node@24.19.2_@types+react@18.3.31_jquery@4.0.0_popper.j_4d3d78a27b7b6469417ee8e6fd4ead53/node_modules/@openedx/paragon/dist/Card/index.js
-var K = [
+var G = [
 	"light",
 	"dark",
 	"muted"
-], q = /*#__PURE__*/ m.forwardRef(({ orientation: e, isLoading: t, className: n, isClickable: r, muted: i, variant: a, ...o }, s) => {
+], K = /*#__PURE__*/ m.forwardRef(({ orientation: e, isLoading: t, className: n, isClickable: r, muted: i, variant: a, ...o }, s) => {
 	let c = i ? "muted" : a;
 	return /*#__PURE__*/ m.createElement(A, {
 		orientation: e,
@@ -377,14 +377,14 @@ var K = [
 		tabIndex: r ? 0 : -1
 	}));
 });
-q.propTypes = {
+K.propTypes = {
 	className: C.default.string,
 	orientation: C.default.oneOf(["vertical", "horizontal"]),
 	isClickable: C.default.bool,
 	isLoading: C.default.bool,
-	variant: C.default.oneOf(K),
+	variant: C.default.oneOf(G),
 	muted: C.default.bool
-}, q.defaultProps = {
+}, K.defaultProps = {
 	...O.defaultProps,
 	className: void 0,
 	orientation: "vertical",
@@ -392,26 +392,26 @@ q.propTypes = {
 	variant: "light",
 	isLoading: !1
 };
-var J = T(q, "Card", { muted: {
+var q = T(K, "Card", { muted: {
 	deprType: w.REMOVED,
 	message: "Use \"variant\" prop instead, i.e. variant=\"muted\""
 } });
-J.Status = G, J.Header = F, J.Divider = I, J.Section = R, J.Footer = B, J.ImageCap = W, J.Context = k, J.Body = E;
+q.Status = W, q.Header = F, q.Divider = I, q.Section = R, q.Footer = B, q.ImageCap = U, q.Context = k, q.Body = E;
 // src/card/common/student-ui/ContentHighlight.tsx
-var Y = f();
-function X({ title: e, subtitle: t, description: n, orientation: r }) {
-	return /* @__PURE__ */ (0, Y.jsxs)("div", {
+var J = f();
+function Y({ title: e, subtitle: t, description: n, orientation: r }) {
+	return /* @__PURE__ */ (0, J.jsxs)("div", {
 		className: `content-highlight ${r === "HORIZONTAL" ? "content-highlight--horizontal" : "content-highlight--vertical"}`,
 		children: [
-			/* @__PURE__ */ (0, Y.jsx)("h4", {
+			/* @__PURE__ */ (0, J.jsx)("h4", {
 				className: "content-highlight-subtitle text-accent",
 				children: t
 			}),
-			/* @__PURE__ */ (0, Y.jsx)("h3", {
+			/* @__PURE__ */ (0, J.jsx)("h3", {
 				className: "content-highlight-title",
 				children: e
 			}),
-			/* @__PURE__ */ (0, Y.jsx)("p", {
+			/* @__PURE__ */ (0, J.jsx)("p", {
 				className: "content-highlight-description",
 				children: n
 			})
@@ -419,54 +419,54 @@ function X({ title: e, subtitle: t, description: n, orientation: r }) {
 	});
 }
 // src/card/common/student-ui/MaterialIcon.tsx
-function Z({ name: e, bg: t, fg: n, size: r }) {
+function X({ name: e, bg: t, fg: n, size: r }) {
 	let i = `${r === "sm" ? "p-2" : "p-3"} ${t || "bg-secondary-500"} ${n || "text-light-100"} rounded-circle`, a = r === "sm" ? "2.5rem" : "3.5rem";
-	return /* @__PURE__ */ (0, Y.jsx)("div", {
+	return /* @__PURE__ */ (0, J.jsx)("div", {
 		className: i,
 		style: {
 			width: a,
 			height: a
 		},
-		children: /* @__PURE__ */ (0, Y.jsx)("span", {
+		children: /* @__PURE__ */ (0, J.jsx)("span", {
 			className: "material-icons-outlined",
 			children: e
 		})
 	});
 }
 // src/card/common/student-ui/RichList.tsx
-function Q({ items: e }) {
-	return /* @__PURE__ */ (0, Y.jsx)("div", {
+function Z({ items: e }) {
+	return /* @__PURE__ */ (0, J.jsx)("div", {
 		className: "rich-list",
-		children: e.map((t, n) => /* @__PURE__ */ (0, Y.jsxs)("div", {
+		children: e.map((t, n) => /* @__PURE__ */ (0, J.jsxs)("div", {
 			className: "rich-list-item",
-			children: [/* @__PURE__ */ (0, Y.jsxs)(u, {
+			children: [/* @__PURE__ */ (0, J.jsxs)(u, {
 				direction: "horizontal",
 				className: "rich-list-row",
-				children: [/* @__PURE__ */ (0, Y.jsx)(Z, { name: t.icon }), /* @__PURE__ */ (0, Y.jsxs)("div", {
+				children: [/* @__PURE__ */ (0, J.jsx)(X, { name: t.icon }), /* @__PURE__ */ (0, J.jsxs)("div", {
 					className: "rich-list-content",
-					children: [/* @__PURE__ */ (0, Y.jsx)("h4", {
+					children: [/* @__PURE__ */ (0, J.jsx)("h4", {
 						className: "rich-list-title",
 						children: t.title
-					}), /* @__PURE__ */ (0, Y.jsx)("p", {
+					}), /* @__PURE__ */ (0, J.jsx)("p", {
 						className: "rich-list-description",
 						children: t.description
 					})]
 				})]
-			}), n < e.length - 1 && /* @__PURE__ */ (0, Y.jsx)("hr", { className: "rich-list-divider" })]
+			}), n < e.length - 1 && /* @__PURE__ */ (0, J.jsx)("hr", { className: "rich-list-divider" })]
 		}, n))
 	});
 }
 // src/card/common/student-ui/HoverList.tsx
-function te({ items: e }) {
+function ne({ items: e }) {
 	let [t, n] = (0, m.useState)(null);
-	return /* @__PURE__ */ (0, Y.jsx)("ol", {
+	return /* @__PURE__ */ (0, J.jsx)("ol", {
 		className: "hover-list",
-		children: e.map((e, r) => /* @__PURE__ */ (0, Y.jsx)("li", {
+		children: e.map((e, r) => /* @__PURE__ */ (0, J.jsx)("li", {
 			className: `hover-list-item ${t === r ? "is-active" : ""}`,
 			onClick: () => n(t === r ? null : r),
-			children: /* @__PURE__ */ (0, Y.jsxs)("div", {
+			children: /* @__PURE__ */ (0, J.jsxs)("div", {
 				className: "hover-list-content-wrapper",
-				children: [/* @__PURE__ */ (0, Y.jsx)("div", {
+				children: [/* @__PURE__ */ (0, J.jsx)("div", {
 					className: "hover-list-description",
 					"aria-hidden": t === r,
 					style: t === r ? {
@@ -474,19 +474,19 @@ function te({ items: e }) {
 						opacity: 0
 					} : {},
 					children: e.description
-				}), e.hoverContent && /* @__PURE__ */ (0, Y.jsxs)("div", {
+				}), e.hoverContent && /* @__PURE__ */ (0, J.jsxs)("div", {
 					className: "hover-content",
 					"aria-hidden": t !== r,
 					style: t === r ? {
 						visibility: "visible",
 						opacity: 1
 					} : {},
-					children: [e.icon && /* @__PURE__ */ (0, Y.jsx)(Z, {
+					children: [e.icon && /* @__PURE__ */ (0, J.jsx)(X, {
 						name: e.icon,
 						size: "sm",
 						fg: "text-primary-500",
 						bg: "bg-light-100"
-					}), /* @__PURE__ */ (0, Y.jsx)("div", {
+					}), /* @__PURE__ */ (0, J.jsx)("div", {
 						className: "hover-content-text",
 						children: e.hoverContent
 					})]
@@ -496,136 +496,182 @@ function te({ items: e }) {
 	});
 }
 // src/card/common/student-ui/ComplexCard.tsx
-var $ = ({ orientation: e, secondaryContent: t, children: n }) => {
+var Q = ({ orientation: e, secondaryContent: t, children: n }) => {
 	let r = null;
 	switch (t?.kind) {
 		case "IMAGE": {
 			let e = t;
-			return e.useAsBackground ? n : /* @__PURE__ */ (0, Y.jsxs)(Y.Fragment, { children: [/* @__PURE__ */ (0, Y.jsx)(J.ImageCap, {
+			return e.useAsBackground ? n : /* @__PURE__ */ (0, J.jsxs)(J.Fragment, { children: [/* @__PURE__ */ (0, J.jsx)(q.ImageCap, {
 				src: e.location,
 				srcAlt: e.altText
 			}), n] });
 		}
 		case "CONTENT_HIGHLIGHT":
-			r = /* @__PURE__ */ (0, Y.jsx)(X, {
+			r = /* @__PURE__ */ (0, J.jsx)(Y, {
 				...t,
 				orientation: e
 			});
 			break;
 		case "RICH_LIST":
-			r = /* @__PURE__ */ (0, Y.jsx)(Q, { ...t });
+			r = /* @__PURE__ */ (0, J.jsx)(Z, { ...t });
 			break;
 		default: return n;
 	}
-	return /* @__PURE__ */ (0, Y.jsxs)("div", {
+	return /* @__PURE__ */ (0, J.jsxs)("div", {
 		className: e === "HORIZONTAL" ? "complex-card-layout complex-card-layout--horizontal" : "complex-card-layout complex-card-layout--vertical",
-		children: [/* @__PURE__ */ (0, Y.jsx)("div", {
+		children: [/* @__PURE__ */ (0, J.jsx)("div", {
 			className: "complex-card-layout-panel complex-card-layout-panel--primary",
 			children: n
-		}), /* @__PURE__ */ (0, Y.jsx)("div", {
+		}), /* @__PURE__ */ (0, J.jsx)("div", {
 			className: "complex-card-layout-panel complex-card-layout-panel--secondary",
 			children: r
 		})]
 	});
 };
-function ne({ orientation: e, data: t, position: n }) {
+function re({ orientation: e, data: t, position: n }) {
 	let r = t.secondaryContent?.kind === "IMAGE" ? t.secondaryContent : null, i = r?.useAsBackground ?? !1, a = i ? { "--ccblk-card-background-image": `url("${r?.location}")` } : void 0;
-	return /* @__PURE__ */ (0, Y.jsx)(J, {
+	return /* @__PURE__ */ (0, J.jsx)(q, {
 		orientation: e.toLowerCase(),
 		className: "complex-card" + (i ? " complex-card--image-background" : ""),
 		style: a,
-		children: /* @__PURE__ */ (0, Y.jsx)($, {
+		children: /* @__PURE__ */ (0, J.jsx)(Q, {
 			orientation: e,
 			secondaryContent: t.secondaryContent,
-			children: /* @__PURE__ */ (0, Y.jsxs)(J.Body, {
+			children: /* @__PURE__ */ (0, J.jsxs)(q.Body, {
 				className: t.secondaryContent?.kind === "IMAGE" && e === "HORIZONTAL" && !i ? "complex-card-body complex-card-body--horizontal-image" : "complex-card-body",
 				children: [
-					n && /* @__PURE__ */ (0, Y.jsx)("div", {
+					n && /* @__PURE__ */ (0, J.jsx)("div", {
 						className: "card-badge",
-						children: /* @__PURE__ */ (0, Y.jsx)(S, {
+						children: /* @__PURE__ */ (0, J.jsx)(S, {
 							variant: "primary",
 							"aria-label": n,
 							className: "rounded-pill",
 							children: n
 						})
 					}),
-					/* @__PURE__ */ (0, Y.jsx)(J.Header, {
+					/* @__PURE__ */ (0, J.jsx)(q.Header, {
 						title: t.title,
 						subtitle: t.subtitle
 					}),
-					t.description && /* @__PURE__ */ (0, Y.jsx)(J.Section, { children: t.description }),
-					t.ctaLabel && t.ctaLink && /* @__PURE__ */ (0, Y.jsx)(J.Section, {
+					t.description && /* @__PURE__ */ (0, J.jsx)(q.Section, { children: t.description }),
+					t.ctaLabel && t.ctaLink && /* @__PURE__ */ (0, J.jsx)(q.Section, {
 						className: "complex-card-cta-section",
-						children: /* @__PURE__ */ (0, Y.jsx)(c, {
+						children: /* @__PURE__ */ (0, J.jsx)(c, {
 							variant: "accent",
 							className: "complex-card-cta-button rounded-pill",
 							href: t.ctaLink,
 							target: "_blank",
 							rel: "noopener noreferrer",
-							children: /* @__PURE__ */ (0, Y.jsx)("strong", { children: t.ctaLabel })
+							children: /* @__PURE__ */ (0, J.jsx)("strong", { children: t.ctaLabel })
 						})
 					}),
-					t.secondaryContent?.kind === "HOVER_LIST" && /* @__PURE__ */ (0, Y.jsx)(J.Section, { children: /* @__PURE__ */ (0, Y.jsx)(te, { ...t.secondaryContent }) })
+					t.secondaryContent?.kind === "HOVER_LIST" && /* @__PURE__ */ (0, J.jsx)(q.Section, { children: /* @__PURE__ */ (0, J.jsx)(ne, { ...t.secondaryContent }) })
 				]
 			})
 		})
 	});
 }
+// src/card/card-grid/student-ui/useHighlightHeights.ts
+var $ = "--card-grid-highlight-height";
+function ie(e, t) {
+	let n = (0, m.useRef)(null);
+	return (0, m.useLayoutEffect)(() => {
+		let e = n.current;
+		if (!e || t !== "VERTICAL") return;
+		let r = Array.from(e.querySelectorAll(".content-highlight--vertical"));
+		if (!r.length) return;
+		let i = () => {
+			r.forEach((e) => e.style.removeProperty($));
+		}, a = () => {
+			i();
+			let e = [];
+			for (let t of r) {
+				let n = t.closest(".card-grid-card-column");
+				if (!n) continue;
+				let { top: r, width: i } = n.getBoundingClientRect();
+				if (!i) continue;
+				let a = e.find((e) => Math.abs(e.top - r) < 1);
+				a || e.push(a = {
+					top: r,
+					highlights: []
+				}), a.highlights.push({
+					element: t,
+					height: t.getBoundingClientRect().height
+				});
+			}
+			for (let t of e) {
+				if (t.highlights.length < 2) continue;
+				let e = Math.max(...t.highlights.map((e) => e.height));
+				t.highlights.forEach(({ element: t }) => t.style.setProperty($, `${e}px`));
+			}
+		}, o, s = new ResizeObserver(() => {
+			o === void 0 && (o = requestAnimationFrame(() => {
+				o = void 0, a();
+			}));
+		});
+		return s.observe(e), r.forEach((e) => {
+			Array.from(e.children).forEach((e) => s.observe(e));
+		}), a(), () => {
+			s.disconnect(), o !== void 0 && cancelAnimationFrame(o), i();
+		};
+	}, [e, t]), n;
+}
 // src/card/card-grid/student-ui/StudentUI.tsx
-function re({ initData: { cards: e, description: t, orientation: r, backgroundColor: i, footerDescription: a } }) {
-	let o = {
+function ae({ initData: { cards: e, description: t, orientation: r, backgroundColor: i, footerDescription: a } }) {
+	let o = ie(e, r), s = {
 		sm: 12,
 		md: 6,
 		lg: 4
 	};
-	r === "HORIZONTAL" && (o.lg = 6);
-	let s = {};
-	return e.length === 1 ? s = {
+	r === "HORIZONTAL" && (s.lg = 6);
+	let c = {};
+	return e.length === 1 ? c = {
 		lg: {
-			span: o.lg,
-			offset: o.lg
+			span: s.lg,
+			offset: s.lg
 		},
 		md: {
 			span: 6,
 			offset: 3
 		}
-	} : e.length == 2 && r !== "HORIZONTAL" && (s = { lg: {
-		span: o.lg,
-		offset: o.lg / 2
-	} }), /* @__PURE__ */ (0, Y.jsx)("div", {
-		className: "card-grid-xblock",
+	} : e.length == 2 && r !== "HORIZONTAL" && (c = { lg: {
+		span: s.lg,
+		offset: s.lg / 2
+	} }), /* @__PURE__ */ (0, J.jsx)("div", {
+		ref: o,
+		className: `card-grid-xblock${r === "VERTICAL" ? " card-grid-xblock--vertical" : ""}`,
 		style: { backgroundColor: i },
-		children: /* @__PURE__ */ (0, Y.jsxs)("div", {
+		children: /* @__PURE__ */ (0, J.jsxs)("div", {
 			className: "card-grid-container",
 			children: [
-				/* @__PURE__ */ (0, Y.jsx)(x, {
+				/* @__PURE__ */ (0, J.jsx)(x, {
 					className: "card-grid-description-row",
-					children: /* @__PURE__ */ (0, Y.jsx)(n, {
+					children: /* @__PURE__ */ (0, J.jsx)(n, {
 						xs: 12,
-						children: /* @__PURE__ */ (0, Y.jsx)("div", {
+						children: /* @__PURE__ */ (0, J.jsx)("div", {
 							className: "card-grid-description",
 							dangerouslySetInnerHTML: { __html: t }
 						})
 					})
 				}),
-				/* @__PURE__ */ (0, Y.jsx)(x, {
+				/* @__PURE__ */ (0, J.jsx)(x, {
 					className: "card-grid-cards-row",
 					children: e.map((e, t) => /* @__PURE__ */ (0, m.createElement)(n, {
-						...o,
-						className: "card-grid-card-column",
-						...t === 0 && s,
+						...s,
+						className: `card-grid-card-column${e.secondaryContent?.kind === "CONTENT_HIGHLIGHT" ? " card-grid-card-column--highlight" : ""}`,
+						...t === 0 && c,
 						key: e.id ?? t
-					}, /* @__PURE__ */ (0, Y.jsx)(ne, {
+					}, /* @__PURE__ */ (0, J.jsx)(re, {
 						orientation: r,
 						data: e,
 						position: ""
 					})))
 				}),
-				/* @__PURE__ */ (0, Y.jsx)(x, {
+				/* @__PURE__ */ (0, J.jsx)(x, {
 					className: "card-grid-footer-row",
-					children: /* @__PURE__ */ (0, Y.jsx)(n, {
+					children: /* @__PURE__ */ (0, J.jsx)(n, {
 						xs: 12,
-						children: /* @__PURE__ */ (0, Y.jsx)("div", {
+						children: /* @__PURE__ */ (0, J.jsx)("div", {
 							className: "card-grid-footer-description",
 							dangerouslySetInnerHTML: { __html: a }
 						})
@@ -636,15 +682,15 @@ function re({ initData: { cards: e, description: t, orientation: r, backgroundCo
 	});
 }
 // src/card/common/student-ui/main.css?inline
-var ie = ".complex-card{--ccblk-spacing-badge-spacer-x:var(--card-badge-spacer-x,var(--pgn-spacing-card-spacer-x));--ccblk-spacing-badge-spacer-y:var(--card-badge-spacer-y,var(--pgn-spacing-card-spacer-y));--ccblk-typography-headings-color:var(--card-heading-color,inherit);--ccblk-card-padding:var(--card-padding,var(--pgn-spacing-spacer-4-5,32px));--ccblk-grid-gap:var(--card-gap,var(--pgn-spacing-spacer-4-5,32px));--ccblk-card-radius-lg:var(--card-radius,var(--pgn-size-border-radius-lg,24px));height:100%}.complex-card .text-accent{color:var(--card-badge-color,var(--pgn-color-accent-a))}.complex-card .btn-accent{background-color:var(--card-badge-background-color,var(--pgn-color-accent-a));color:var(--card-inverse-color,var(--pgn-color-light-100));background-image:unset}.complex-card .card-badge{margin:0 0 var(--card-inner-gap,var(--pgn-spacing-spacer-3,16px))}.complex-card .card-badge .badge{padding:var(--ccblk-spacing-badge-spacer-y) var(--ccblk-spacing-badge-spacer-x);font-family:var(--card-heading-font-family,var(--pgn-typography-headings-font-family));font-size:var(--card-badge-font-size,var(--pgn-typography-font-size-h5-base));font-weight:var(--card-heading-font-weight,var(--pgn-typography-headings-font-weight))}.complex-card.complex-card--image-background{background-image:var(--ccblk-card-background-image);color:var(--card-inverse-color,var(--pgn-color-light-100));--ccblk-typography-headings-color:var(--card-inverse-color,var(--pgn-color-light-100));background-position:50%;background-repeat:no-repeat;background-size:cover;position:relative;overflow:hidden}.complex-card.complex-card--image-background:before{content:\"\";z-index:0;pointer-events:none;background:#00000073;position:absolute;inset:0}.complex-card.complex-card--image-background>*{z-index:1;position:relative}.complex-card.complex-card--image-background .pgn__card-section,.complex-card.complex-card--image-background .pgn__card-header-subtitle-md{color:var(--card-inverse-color,var(--pgn-color-light-100))}.complex-card .pgn__card{height:100%}.complex-card .pgn__card.horizontal{column-gap:var(--ccblk-grid-gap)}.complex-card .pgn__card .pgn__card-wrapper-image-cap.horizontal,.complex-card .pgn__card .complex-card-body--horizontal-image{flex:0 0 calc(50% - var(--ccblk-grid-gap) / 2);max-width:calc(50% - var(--ccblk-grid-gap) / 2)}.complex-card .pgn__card .pgn__card-wrapper-image-cap.horizontal .pgn__card-image-cap{object-fit:cover;width:100%;max-width:100%;height:100%}.complex-card .pgn__card .pgn__card-header .pgn__card-header-content{margin-top:var(--card-item-spacing,var(--pgn-spacing-card-spacer-x))}.complex-card .pgn__card .pgn__card-header .pgn__card-header-title-md{font-family:var(--card-heading-font-family,var(--pgn-typography-headings-font-family));color:var(--ccblk-typography-headings-color);font-size:var(--card-heading-font-size,var(--pgn-typography-font-size-h4-base))}.complex-card .pgn__card .pgn__card-header .pgn__card-header-subtitle-md{color:var(--ccblk-typography-headings-color);font-size:var(--card-body-font-size,var(--pgn-typography-font-size-base));font-weight:700;font-family:var(--card-heading-font-family,var(--pgn-typography-headings-font-family))}.complex-card .complex-card-body{padding:var(--ccblk-card-padding)}.complex-card .complex-card-layout{width:100%;height:100%}.complex-card .complex-card-layout--horizontal{column-gap:var(--ccblk-grid-gap);grid-template-columns:minmax(0,1fr) minmax(0,1fr);display:grid}.complex-card .complex-card-layout--vertical{flex-direction:column;justify-content:space-between;display:flex}.complex-card .complex-card-layout-panel{min-width:0}.complex-card .complex-card-layout-panel--primary,.complex-card .complex-card-layout-panel--secondary{flex:auto}.complex-card .complex-card-cta-section{justify-content:flex-end;display:flex}.complex-card .complex-card-cta-button{padding-inline:var(--ccblk-card-button-padding-inline,32px)}.content-highlight{height:100%;padding:var(--card-padding,var(--pgn-spacing-spacer-4-5,32px));background-color:var(--card-accent-background-color,var(--pgn-color-primary-500))}.content-highlight--horizontal{border-top-right-radius:var(--card-radius,var(--pgn-size-border-radius-lg,24px));border-bottom-right-radius:var(--card-radius,var(--pgn-size-border-radius-lg,24px))}.content-highlight--vertical{border-bottom-right-radius:var(--card-radius,var(--pgn-size-border-radius-lg,24px));border-bottom-left-radius:var(--card-radius,var(--pgn-size-border-radius-lg,24px))}.content-highlight-subtitle,.content-highlight-title,.content-highlight-description{margin-top:0}.content-highlight-title{margin-bottom:var(--card-inner-gap,var(--pgn-spacing-spacer-3,16px));color:var(--card-inverse-color,var(--pgn-color-light-100))}.content-highlight-description{color:var(--card-inverse-color,var(--pgn-color-light-100));margin-bottom:0}.rich-list{padding:var(--card-padding,var(--pgn-spacing-spacer-4-5,32px))}.rich-list-content{margin-left:var(--card-section-gap,var(--pgn-spacing-spacer-4,24px))}.rich-list-title{margin-top:0}.rich-list-description{margin-bottom:0}.rich-list-divider{margin-block:var(--card-inner-gap,var(--pgn-spacing-spacer-3,16px))}.horizontal .hover-list{column-gap:var(--card-gap,var(--pgn-spacing-spacer-4-5,32px))}.hover-list-description,.hover-content{padding:calc(var(--card-spacer-base,var(--pgn-spacing-spacer-base)))}.hover-list-content-wrapper{min-height:calc(( var(--card-spacer-base,var(--pgn-spacing-spacer-base)) + var(--card-body-font-size,var(--pgn-typography-font-size-base)) * var(--card-body-line-height,var(--pgn-typography-line-height-base)) ) * 2);position:relative}.hover-list-description{opacity:1;visibility:visible;z-index:0}.hover-content{background-color:var(--card-accent-background-color,var(--pgn-color-primary-500));width:100%;color:var(--card-inverse-color,var(--pgn-color-light-100));border-radius:var(--card-radius-sm,var(--pgn-size-border-radius-base));opacity:0;visibility:hidden;z-index:10;align-items:center;display:flex;position:absolute;top:0;left:0}.hover-list-item:has(.hover-content){cursor:pointer}:is(.hover-list-item:has(.hover-content):hover,.hover-list-item:has(.hover-content).is-active){margin-left:calc(var(--card-spacer-base,var(--pgn-spacing-spacer-base)) * -2.5);list-style:none}.hover-list-item:has(.hover-content):hover .hover-list-description{opacity:0;visibility:hidden}.hover-list-item:has(.hover-content):hover .hover-content{opacity:1;visibility:visible}.hover-content-icon-wrapper{color:var(--card-inverse-color,var(--pgn-color-light-100));margin-right:var(--card-spacer-base,var(--pgn-spacing-spacer-base))}.hover-content-text{margin-left:var(--card-row-gap,var(--pgn-spacing-spacer-2,8px))}.material-icons-outlined{text-transform:none;letter-spacing:normal;word-wrap:normal;white-space:nowrap;-webkit-font-smoothing:antialiased;text-rendering:optimizelegibility;-moz-osx-font-smoothing:grayscale;font-feature-settings:\"liga\";direction:ltr;font-family:Material Icons Outlined;font-size:24px;font-style:normal;font-weight:400;line-height:1;display:inline-block}.card-carousel-xblock *,.card-carousel-xblock :before,.card-carousel-xblock :after{box-sizing:border-box}.card-carousel-container{max-width:1280px;padding:var(--card-container-padding,var(--pgn-spacing-spacer-4-5,32px));margin:0 auto}.card-carousel-container .pgn__card-carousel-title{margin-bottom:var(--card-section-gap,var(--pgn-spacing-spacer-4-5,32px))}.card-carousel-container .pgn__overflow-scroll-overflow-container{scrollbar-width:none}.card-grid-xblock{--card-grid-gap:var(--card-gap,var(--pgn-spacing-spacer-4-5,32px))}.card-grid-xblock *,.card-grid-xblock :before,.card-grid-xblock :after{box-sizing:border-box}.card-grid-container{max-width:1280px;padding:var(--card-container-padding,var(--pgn-spacing-spacer-4-5,32px));margin:0 auto}.card-grid-description-row,.card-grid-footer-row,.card-grid-cards-row{margin-inline:calc(var(--card-grid-gap) / -2)}.card-grid-description-row>[class*=col],.card-grid-footer-row>[class*=col],.card-grid-card-column{padding-inline:calc(var(--card-grid-gap) / 2)}.card-grid-description-row{margin-bottom:var(--card-section-gap,var(--pgn-spacing-spacer-4-5,32px))}.card-grid-cards-row{row-gap:var(--card-grid-gap)}.card-grid-card-column{display:flex}.card-grid-footer-row{margin-top:var(--card-section-gap,var(--pgn-spacing-spacer-4-5,32px))}.card-grid-description,.card-grid-footer-description{line-height:var(--card-body-line-height,var(--pgn-typography-line-height-base,1.5))}.card-grid-description>:last-child,.card-grid-footer-description>:last-child{margin-bottom:0}", ae = (e, t, n) => {
+var oe = ".complex-card{--ccblk-spacing-badge-spacer-x:var(--card-badge-spacer-x,var(--pgn-spacing-card-spacer-x));--ccblk-spacing-badge-spacer-y:var(--card-badge-spacer-y,var(--pgn-spacing-card-spacer-y));--ccblk-typography-headings-color:var(--card-heading-color,inherit);--ccblk-card-padding:var(--card-padding,var(--pgn-spacing-spacer-4-5,32px));--ccblk-grid-gap:var(--card-gap,var(--pgn-spacing-spacer-4-5,32px));--ccblk-card-radius-lg:var(--card-radius,var(--pgn-size-border-radius-lg,24px));height:100%}.complex-card .text-accent{color:var(--card-badge-color,var(--pgn-color-accent-a))}.complex-card .btn-accent{background-color:var(--card-badge-background-color,var(--pgn-color-accent-a));color:var(--card-inverse-color,var(--pgn-color-light-100));background-image:unset}.complex-card .card-badge{margin:0 0 var(--card-inner-gap,var(--pgn-spacing-spacer-3,16px))}.complex-card .card-badge .badge{padding:var(--ccblk-spacing-badge-spacer-y) var(--ccblk-spacing-badge-spacer-x);font-family:var(--card-heading-font-family,var(--pgn-typography-headings-font-family));font-size:var(--card-badge-font-size,var(--pgn-typography-font-size-h5-base));font-weight:var(--card-heading-font-weight,var(--pgn-typography-headings-font-weight))}.complex-card.complex-card--image-background{background-image:var(--ccblk-card-background-image);color:var(--card-inverse-color,var(--pgn-color-light-100));--ccblk-typography-headings-color:var(--card-inverse-color,var(--pgn-color-light-100));background-position:50%;background-repeat:no-repeat;background-size:cover;position:relative;overflow:hidden}.complex-card.complex-card--image-background:before{content:\"\";z-index:0;pointer-events:none;background:#00000073;position:absolute;inset:0}.complex-card.complex-card--image-background>*{z-index:1;position:relative}.complex-card.complex-card--image-background .pgn__card-section,.complex-card.complex-card--image-background .pgn__card-header-subtitle-md{color:var(--card-inverse-color,var(--pgn-color-light-100))}.complex-card .pgn__card{height:100%}.complex-card .pgn__card.horizontal{column-gap:var(--ccblk-grid-gap)}.complex-card .pgn__card .pgn__card-wrapper-image-cap.horizontal,.complex-card .pgn__card .complex-card-body--horizontal-image{flex:0 0 calc(50% - var(--ccblk-grid-gap) / 2);max-width:calc(50% - var(--ccblk-grid-gap) / 2)}.complex-card .pgn__card .pgn__card-wrapper-image-cap.horizontal .pgn__card-image-cap{object-fit:cover;width:100%;max-width:100%;height:100%}.complex-card .pgn__card .pgn__card-header .pgn__card-header-content{margin-top:var(--card-item-spacing,var(--pgn-spacing-card-spacer-x))}.complex-card .pgn__card .pgn__card-header .pgn__card-header-title-md{font-family:var(--card-heading-font-family,var(--pgn-typography-headings-font-family));color:var(--ccblk-typography-headings-color);font-size:var(--card-heading-font-size,var(--pgn-typography-font-size-h4-base))}.complex-card .pgn__card .pgn__card-header .pgn__card-header-subtitle-md{color:var(--ccblk-typography-headings-color);font-size:var(--card-body-font-size,var(--pgn-typography-font-size-base));font-weight:700;font-family:var(--card-heading-font-family,var(--pgn-typography-headings-font-family))}.complex-card .complex-card-body{padding:var(--ccblk-card-padding)}.complex-card .complex-card-layout{width:100%;height:100%}.complex-card .complex-card-layout--horizontal{column-gap:var(--ccblk-grid-gap);grid-template-columns:minmax(0,1fr) minmax(0,1fr);display:grid}.complex-card .complex-card-layout--vertical{flex-direction:column;justify-content:space-between;display:flex}.complex-card .complex-card-layout-panel{min-width:0}.complex-card .complex-card-layout-panel--primary,.complex-card .complex-card-layout-panel--secondary{flex:auto}.complex-card .complex-card-cta-section{justify-content:flex-end;display:flex}.complex-card .complex-card-cta-button{padding-inline:var(--ccblk-card-button-padding-inline,32px)}.content-highlight{height:100%;padding:var(--card-padding,var(--pgn-spacing-spacer-4-5,32px));background-color:var(--card-accent-background-color,var(--pgn-color-primary-500))}.content-highlight--horizontal{border-top-right-radius:var(--card-radius,var(--pgn-size-border-radius-lg,24px));border-bottom-right-radius:var(--card-radius,var(--pgn-size-border-radius-lg,24px))}.content-highlight--vertical{border-bottom-right-radius:var(--card-radius,var(--pgn-size-border-radius-lg,24px));border-bottom-left-radius:var(--card-radius,var(--pgn-size-border-radius-lg,24px))}.content-highlight-subtitle,.content-highlight-title,.content-highlight-description{margin-top:0}.content-highlight-title{margin-bottom:var(--card-inner-gap,var(--pgn-spacing-spacer-3,16px));color:var(--card-inverse-color,var(--pgn-color-light-100))}.content-highlight-description{color:var(--card-inverse-color,var(--pgn-color-light-100));margin-bottom:0}.rich-list{padding:var(--card-padding,var(--pgn-spacing-spacer-4-5,32px))}.rich-list-content{margin-left:var(--card-section-gap,var(--pgn-spacing-spacer-4,24px))}.rich-list-title{margin-top:0}.rich-list-description{margin-bottom:0}.rich-list-divider{margin-block:var(--card-inner-gap,var(--pgn-spacing-spacer-3,16px))}.horizontal .hover-list{column-gap:var(--card-gap,var(--pgn-spacing-spacer-4-5,32px))}.hover-list-description,.hover-content{padding:calc(var(--card-spacer-base,var(--pgn-spacing-spacer-base)))}.hover-list-content-wrapper{min-height:calc(( var(--card-spacer-base,var(--pgn-spacing-spacer-base)) + var(--card-body-font-size,var(--pgn-typography-font-size-base)) * var(--card-body-line-height,var(--pgn-typography-line-height-base)) ) * 2);position:relative}.hover-list-description{opacity:1;visibility:visible;z-index:0}.hover-content{background-color:var(--card-accent-background-color,var(--pgn-color-primary-500));width:100%;color:var(--card-inverse-color,var(--pgn-color-light-100));border-radius:var(--card-radius-sm,var(--pgn-size-border-radius-base));opacity:0;visibility:hidden;z-index:10;align-items:center;display:flex;position:absolute;top:0;left:0}.hover-list-item:has(.hover-content){cursor:pointer}:is(.hover-list-item:has(.hover-content):hover,.hover-list-item:has(.hover-content).is-active){margin-left:calc(var(--card-spacer-base,var(--pgn-spacing-spacer-base)) * -2.5);list-style:none}.hover-list-item:has(.hover-content):hover .hover-list-description{opacity:0;visibility:hidden}.hover-list-item:has(.hover-content):hover .hover-content{opacity:1;visibility:visible}.hover-content-icon-wrapper{color:var(--card-inverse-color,var(--pgn-color-light-100));margin-right:var(--card-spacer-base,var(--pgn-spacing-spacer-base))}.hover-content-text{margin-left:var(--card-row-gap,var(--pgn-spacing-spacer-2,8px))}.material-icons-outlined{text-transform:none;letter-spacing:normal;word-wrap:normal;white-space:nowrap;-webkit-font-smoothing:antialiased;text-rendering:optimizelegibility;-moz-osx-font-smoothing:grayscale;font-feature-settings:\"liga\";direction:ltr;font-family:Material Icons Outlined;font-size:24px;font-style:normal;font-weight:400;line-height:1;display:inline-block}.card-carousel-xblock *,.card-carousel-xblock :before,.card-carousel-xblock :after{box-sizing:border-box}.card-carousel-container{max-width:1280px;padding:var(--card-container-padding,var(--pgn-spacing-spacer-4-5,32px));margin:0 auto}.card-carousel-container .pgn__card-carousel-title{margin-bottom:var(--card-section-gap,var(--pgn-spacing-spacer-4-5,32px))}.card-carousel-container .pgn__overflow-scroll-overflow-container{scrollbar-width:none}.card-grid-xblock{--card-grid-gap:var(--card-gap,var(--pgn-spacing-spacer-4-5,32px))}.card-grid-xblock *,.card-grid-xblock :before,.card-grid-xblock :after{box-sizing:border-box}.card-grid-container{max-width:1280px;padding:var(--card-container-padding,var(--pgn-spacing-spacer-4-5,32px));margin:0 auto}.card-grid-description-row,.card-grid-footer-row,.card-grid-cards-row{margin-inline:calc(var(--card-grid-gap) / -2)}.card-grid-description-row>[class*=col],.card-grid-footer-row>[class*=col],.card-grid-card-column{padding-inline:calc(var(--card-grid-gap) / 2)}.card-grid-description-row{margin-bottom:var(--card-section-gap,var(--pgn-spacing-spacer-4-5,32px))}.card-grid-cards-row{row-gap:var(--card-grid-gap)}.card-grid-card-column{display:flex}.card-grid-xblock--vertical .card-grid-card-column--highlight .complex-card-layout-panel--secondary{flex:none}.card-grid-xblock--vertical .content-highlight--vertical{height:auto;min-height:var(--card-grid-highlight-height,0px)}.card-grid-footer-row{margin-top:var(--card-section-gap,var(--pgn-spacing-spacer-4-5,32px))}.card-grid-description,.card-grid-footer-description{line-height:var(--card-body-line-height,var(--pgn-typography-line-height-base,1.5))}.card-grid-description>:last-child,.card-grid-footer-description>:last-child{margin-bottom:0}", se = (e, t, n) => {
 	o({
 		runtime: t,
 		element: e,
 		config: n.config,
-		styles: ie
-	})(/* @__PURE__ */ (0, Y.jsx)(re, {
+		styles: oe
+	})(/* @__PURE__ */ (0, J.jsx)(ae, {
 		runtime: t,
 		initData: n.data
 	}));
 };
-export { ae as renderBlock };
+export { se as renderBlock };

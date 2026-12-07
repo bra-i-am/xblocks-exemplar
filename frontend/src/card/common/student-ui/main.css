@@ -63,6 +63,18 @@
   display: flex;
 }
 
+/* Only Grid highlights participate; shared Carousel and other card types retain their layout. */
+.card-grid-xblock--vertical
+  .card-grid-card-column--highlight
+  .complex-card-layout-panel--secondary {
+  flex: 0 0 auto;
+}
+
+.card-grid-xblock--vertical .content-highlight--vertical {
+  height: auto;
+  min-height: var(--card-grid-highlight-height, 0px);
+}
+
 .card-grid-footer-row {
   margin-top: var(--card-section-gap, var(--pgn-spacing-spacer-4-5, 32px));
 }
