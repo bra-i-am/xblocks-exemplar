@@ -2,7 +2,6 @@ import { Col, Row } from '@openedx/paragon';
 import type { XBlockRuntime } from '@opencraft/xblock-react-utils';
 import ComplexCard from '@/card/common/student-ui/ComplexCard';
 import type { InitData } from '@/card/card-grid/types';
-import { useHighlightHeights } from './useHighlightHeights';
 
 interface StudentUIProps {
   runtime: XBlockRuntime;
@@ -18,7 +17,6 @@ function StudentUI({
     footerDescription,
   },
 }: StudentUIProps) {
-  const containerRef = useHighlightHeights(cards, orientation);
   // 1 card for small screens
   // 2 cards for medium screens
   // 3 cards for large screens
@@ -40,7 +38,6 @@ function StudentUI({
 
   return (
     <div
-      ref={containerRef}
       className={`card-grid-xblock${orientation === 'VERTICAL' ? ' card-grid-xblock--vertical' : ''}`}
       style={{ backgroundColor }}
     >
